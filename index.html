@@ -1,0 +1,1026 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="NOVAMART AI - Discover smarter shopping with intelligent recommendations, trending products and a modern shopping experience.">
+
+    <title>NOVAMART AI | Smart Shopping</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <div class="logo">NOVA<span>MART</span></div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">Products</a>
+            <a href="#features">Features</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="cart-btn" id="cartBtn" aria-label="Open shopping cart">
+                🛒 Cart
+                <span id="cartCount">0</span>
+            </button>
+
+            <button class="login-btn">Login</button>
+            <button class="signup-btn">Sign Up</button>
+
+        </div>
+
+    </header>
+
+
+    <!-- SMART SEARCH -->
+
+    <section class="search-section" id="smart-search">
+
+        <div class="search-heading">
+            <span>DISCOVER SOMETHING BETTER</span>
+            <h2>What are you looking for?</h2>
+            <p>Search smarter. Find your perfect product.</p>
+        </div>
+
+        <div class="smart-search">
+
+            <div class="search-input">
+                <span>⌕</span>
+
+                <input
+                    type="text"
+                    id="productSearch"
+                    placeholder="Search products, brands and more..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <button class="search-btn" id="searchBtn">
+                Search
+            </button>
+
+            <button class="tool-btn" id="voiceSearch" aria-label="Voice search">
+                🎙
+            </button>
+
+            <button class="tool-btn" id="visualSearch" aria-label="Visual search">
+                📷
+            </button>
+
+        </div>
+
+        <div class="search-suggestions">
+            <span>Popular:</span>
+            <a href="#products" class="popular-search" data-search="headphones">Headphones</a>
+            <a href="#products" class="popular-search" data-search="watch">Watches</a>
+            <a href="#products" class="popular-search" data-search="shoes">Shoes</a>
+        </div>
+
+    </section>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="tagline">THE FUTURE OF SMART SHOPPING</p>
+
+            <h1>
+                Shopping Made
+                <span>Intelligent.</span>
+            </h1>
+
+            <p class="description">
+                Discover amazing products, explore intelligent
+                recommendations and experience a smarter way to shop.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn" id="exploreProducts">
+                    Explore Products
+                </button>
+
+                <button class="secondary-btn" id="discoverAI">
+                    Discover AI
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900"
+                alt="Modern shopping store"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section id="categories" class="section categories-section">
+
+        <div class="section-heading">
+
+            <span class="section-label">EXPLORE OUR COLLECTION</span>
+
+            <h2>Explore Categories</h2>
+
+            <p>Find everything you love, all in one place.</p>
+
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card" data-category="fashion">
+
+                <img
+                    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"
+                    alt="Fashion collection"
+                >
+
+                <div class="category-overlay">
+                    <span>01 / STYLE</span>
+                    <h3>Fashion</h3>
+                    <p>Discover your signature style</p>
+                    <a href="#products">Explore Collection →</a>
+                </div>
+
+            </div>
+
+            <div class="category-card" data-category="electronics">
+
+                <img
+                    src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700"
+                    alt="Modern electronics"
+                >
+
+                <div class="category-overlay">
+                    <span>02 / TECHNOLOGY</span>
+                    <h3>Electronics</h3>
+                    <p>Upgrade your everyday life</p>
+                    <a href="#products">Explore Collection →</a>
+                </div>
+
+            </div>
+
+            <div class="category-card" data-category="home">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700"
+                    alt="Elegant home interior"
+                >
+
+                <div class="category-overlay">
+                    <span>03 / LIFESTYLE</span>
+                    <h3>Home & Living</h3>
+                    <p>Make every space special</p>
+                    <a href="#products">Explore Collection →</a>
+                </div>
+
+            </div>
+
+            <div class="category-card" data-category="beauty">
+
+                <img
+                    src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700"
+                    alt="Beauty products"
+                >
+
+                <div class="category-overlay">
+                    <span>04 / BEAUTY</span>
+                    <h3>Beauty</h3>
+                    <p>Discover your daily essentials</p>
+                    <a href="#products">Explore Collection →</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRENDING PRODUCTS -->
+
+    <section id="products" class="section products-section">
+
+        <div class="section-heading">
+
+            <span class="section-label">HANDPICKED FOR YOU</span>
+
+            <h2>Trending Products</h2>
+
+            <p>Discover products worth exploring.</p>
+
+        </div>
+
+        <div class="product-grid">
+
+
+            <!-- 1. WIRELESS HEADPHONES -->
+
+            <div class="product-card" data-category="electronics">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Wireless headphones">
+
+                    <span class="discount-badge">20% OFF</span>
+
+                    <button class="wishlist-btn" aria-label="Add headphones to wishlist">♡</button>
+
+                    <button class="quick-view-btn" type="button">Quick View</button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">ELECTRONICS</span>
+                    <h3>Wireless Headphones</h3>
+
+                    <div class="product-rating">
+                        ★★★★★ <span>(128 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <strong>₹2,499</strong>
+                        <del>₹3,199</del>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 2. CLASSIC WATCH -->
+
+            <div class="product-card" data-category="fashion">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Classic wrist watch">
+
+                    <span class="discount-badge">15% OFF</span>
+
+                    <button class="wishlist-btn" aria-label="Add watch to wishlist">♡</button>
+
+                    <button class="quick-view-btn" type="button">Quick View</button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">ACCESSORIES</span>
+                    <h3>Classic Watch</h3>
+
+                    <div class="product-rating">
+                        ★★★★★ <span>(96 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <strong>₹1,899</strong>
+                        <del>₹2,299</del>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 3. RUNNING SHOES -->
+
+            <div class="product-card" data-category="fashion">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Running shoes">
+
+                    <span class="discount-badge">25% OFF</span>
+
+                    <button class="wishlist-btn" aria-label="Add shoes to wishlist">♡</button>
+
+                    <button class="quick-view-btn" type="button">Quick View</button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">FOOTWEAR</span>
+                    <h3>Running Shoes</h3>
+
+                    <div class="product-rating">
+                        ★★★★★ <span>(214 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <strong>₹3,199</strong>
+                        <del>₹4,299</del>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 4. SMARTWATCH -->
+
+            <div class="product-card" data-category="electronics">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Smartwatch">
+
+                    <span class="discount-badge">18% OFF</span>
+
+                    <button class="wishlist-btn" aria-label="Add smartwatch to wishlist">♡</button>
+
+                    <button class="quick-view-btn" type="button">Quick View</button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">ELECTRONICS</span>
+                    <h3>Smartwatch</h3>
+
+                    <div class="product-rating">
+                        ★★★★★ <span>(85 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <strong>₹3,499</strong>
+                        <del>₹4,299</del>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 5. LAPTOP -->
+
+            <div class="product-card" data-category="electronics">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600" alt="Laptop computer">
+
+                    <span class="discount-badge">10% OFF</span>
+
+                    <button class="wishlist-btn" aria-label="Add laptop to wishlist">♡</button>
+
+                    <button class="quick-view-btn" type="button">Quick View</button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">ELECTRONICS</span>
+                    <h3>Modern Laptop</h3>
+
+                    <div class="product-rating">
+                        ★★★★★ <span>(76 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <strong>₹54,999</strong>
+                        <del>₹60,999</del>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 6. HANDBAG -->
+
+            <div class="product-card" data-category="fashion">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600" alt="Fashion handbag">
+
+                    <span class="discount-badge">20% OFF</span>
+
+                    <button class="wishlist-btn" aria-label="Add handbag to wishlist">♡</button>
+
+                    <button class="quick-view-btn" type="button">Quick View</button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">FASHION</span>
+                    <h3>Elegant Handbag</h3>
+
+                    <div class="product-rating">
+                        ★★★★★ <span>(112 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <strong>₹2,199</strong>
+                        <del>₹2,799</del>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 7. TABLE LAMP -->
+
+            <div class="product-card" data-category="home">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600" alt="Modern table lamp">
+
+                    <span class="discount-badge">15% OFF</span>
+
+                    <button class="wishlist-btn" aria-label="Add table lamp to wishlist">♡</button>
+
+                    <button class="quick-view-btn" type="button">Quick View</button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">HOME & LIVING</span>
+                    <h3>Modern Table Lamp</h3>
+
+                    <div class="product-rating">
+                        ★★★★★ <span>(64 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <strong>₹1,499</strong>
+                        <del>₹1,799</del>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 8. SOFA CUSHION -->
+
+            <div class="product-card" data-category="home">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=600" alt="Decorative sofa cushion">
+
+                    <span class="discount-badge">12% OFF</span>
+
+                    <button class="wishlist-btn" aria-label="Add cushion to wishlist">♡</button>
+
+                    <button class="quick-view-btn" type="button">Quick View</button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">HOME & LIVING</span>
+                    <h3>Designer Cushion</h3>
+
+                    <div class="product-rating">
+                        ★★★★★ <span>(52 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <strong>₹799</strong>
+                        <del>₹899</del>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 9. WALL DECOR -->
+
+            <div class="product-card" data-category="home">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600" alt="Decorative wall art">
+
+                    <span class="discount-badge">20% OFF</span>
+
+                    <button class="wishlist-btn" aria-label="Add wall decor to wishlist">♡</button>
+
+                    <button class="quick-view-btn" type="button">Quick View</button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">HOME & LIVING</span>
+                    <h3>Wall Art Decor</h3>
+
+                    <div class="product-rating">
+                        ★★★★★ <span>(43 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <strong>₹1,299</strong>
+                        <del>₹1,599</del>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 10. SKINCARE KIT -->
+
+            <div class="product-card" data-category="beauty">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600" alt="Skincare products">
+
+                    <span class="discount-badge">15% OFF</span>
+
+                    <button class="wishlist-btn" aria-label="Add skincare kit to wishlist">♡</button>
+
+                    <button class="quick-view-btn" type="button">Quick View</button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">BEAUTY</span>
+                    <h3>Daily Skincare Kit</h3>
+
+                    <div class="product-rating">
+                        ★★★★★ <span>(137 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <strong>₹1,699</strong>
+                        <del>₹1,999</del>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 11. LIPSTICK -->
+
+            <div class="product-card" data-category="beauty">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600" alt="Lipstick beauty product">
+
+                    <span class="discount-badge">10% OFF</span>
+
+                    <button class="wishlist-btn" aria-label="Add lipstick to wishlist">♡</button>
+
+                    <button class="quick-view-btn" type="button">Quick View</button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">BEAUTY</span>
+                    <h3>Velvet Matte Lipstick</h3>
+
+                    <div class="product-rating">
+                        ★★★★★ <span>(91 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <strong>₹699</strong>
+                        <del>₹799</del>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 12. PERFUME -->
+
+            <div class="product-card" data-category="beauty">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600" alt="Perfume bottle">
+
+                    <span class="discount-badge">20% OFF</span>
+
+                    <button class="wishlist-btn" aria-label="Add perfume to wishlist">♡</button>
+
+                    <button class="quick-view-btn" type="button">Quick View</button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">BEAUTY</span>
+                    <h3>Signature Perfume</h3>
+
+                    <div class="product-rating">
+                        ★★★★★ <span>(105 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <strong>₹1,899</strong>
+                        <del>₹2,399</del>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI FEATURES -->
+
+    <section id="features" class="section features">
+
+        <div class="section-heading">
+
+            <span class="section-label">INTELLIGENCE MEETS SHOPPING</span>
+
+            <h2>Shopping, Reimagined with AI</h2>
+
+            <p>
+                Discover smarter ways to find, compare and choose products.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">✦</div>
+                <span class="feature-number">01 / PERSONAL AI</span>
+
+                <h3>AI Shopping Assistant</h3>
+
+                <p>
+                    Get personalized product suggestions based on your
+                    needs and preferences.
+                </p>
+
+                <a href="#smart-search">Explore Feature →</a>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">↗</div>
+                <span class="feature-number">02 / SMART SAVINGS</span>
+
+                <h3>Smart Price Comparison</h3>
+
+                <p>
+                    Compare product prices and discover better
+                    shopping opportunities.
+                </p>
+
+                <a href="#products">Explore Feature →</a>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">◎</div>
+                <span class="feature-number">03 / VISUAL AI</span>
+
+                <h3>Visual Product Search</h3>
+
+                <p>
+                    Discover similar products by using an image
+                    instead of typing.
+                </p>
+
+                <a href="#smart-search">Explore Feature →</a>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">✧</div>
+                <span class="feature-number">04 / DISCOVERY AI</span>
+
+                <h3>Smart Recommendations</h3>
+
+                <p>
+                    Explore product suggestions based on your interests
+                    and shopping activity.
+                </p>
+
+                <a href="#products">Explore Feature →</a>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">₹</div>
+                <span class="feature-number">05 / BUDGET INTELLIGENCE</span>
+
+                <h3>Smart Budget Planner</h3>
+
+                <p>
+                    Find suitable products while keeping your
+                    shopping budget in mind.
+                </p>
+
+                <a href="#products">Explore Feature →</a>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">✓</div>
+                <span class="feature-number">06 / PRODUCT INSIGHTS</span>
+
+                <h3>Product Match Score</h3>
+
+                <p>
+                    Understand how well a product matches your requirements.
+                </p>
+
+                <a href="#products">Explore Feature →</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PREMIUM FOOTER -->
+
+    <footer class="premium-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <h2>NOVA<span>MART AI</span></h2>
+
+                <p>
+                    Discover smarter. Shop better. Experience more.
+                    Your destination for a more intelligent shopping experience.
+                </p>
+
+                <div class="footer-socials">
+
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="Facebook">FB</a>
+                    <a href="#" aria-label="LinkedIn">IN</a>
+                    <a href="#" aria-label="YouTube">YT</a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Explore</h3>
+
+                <a href="#">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#products">Trending Products</a>
+                <a href="#features">AI Features</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Shopping</h3>
+
+                <a href="#smart-search">Smart Search</a>
+                <a href="#products">Featured Products</a>
+                <a href="#categories">Collections</a>
+                <a href="#features">Smart Recommendations</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Customer Support</h3>
+
+                <a href="#smart-search">Shopping Assistance</a>
+                <a href="#products">Product Information</a>
+                <a href="#features">AI Assistance</a>
+                <a href="mailto:">Contact Us</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 NOVAMART AI. All rights reserved.</p>
+
+            <p>Designed for a smarter shopping experience.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SHOPPING CART PANEL -->
+
+    <div class="cart-overlay" id="cartOverlay">
+
+        <div class="cart-panel">
+
+            <div class="cart-header">
+
+                <div>
+                    <span class="section-label">YOUR SHOPPING</span>
+                    <h2>Shopping Cart</h2>
+                </div>
+
+                <button
+                    id="closeCart"
+                    class="close-cart"
+                    aria-label="Close shopping cart"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+            <div id="cartItems" class="cart-items">
+
+                <div class="empty-cart">
+
+                    <span>🛒</span>
+
+                    <h3>Your cart is empty</h3>
+
+                    <p>
+                        Discover something you love and add it here.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="cart-summary">
+
+                <div class="cart-total">
+
+                    <span>Subtotal</span>
+
+                    <strong id="cartTotal">₹0</strong>
+
+                </div>
+
+                <button id="checkoutBtn" class="checkout-btn">
+                    Proceed to Checkout
+                </button>
+
+                <button id="continueShopping" class="continue-shopping">
+                    Continue Shopping
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK VIEW PRODUCT MODAL -->
+
+    <div class="quick-view-overlay" id="quickViewOverlay">
+
+        <div class="quick-view-modal">
+
+            <button
+                class="quick-view-close"
+                id="closeQuickView"
+                aria-label="Close popup"
+                type="button"
+            >
+                &times;
+            </button>
+
+            <div class="quick-view-content">
+
+                <div class="quick-view-image">
+
+                    <img
+                        id="quickViewImage"
+                        src=""
+                        alt="Product image"
+                    >
+
+                </div>
+
+                <div class="quick-view-details">
+
+                    <span
+                        class="product-category"
+                        id="quickViewCategory"
+                    >
+                        PRODUCT
+                    </span>
+
+                    <h2 id="quickViewName">Product Name</h2>
+
+                    <div class="product-rating">
+                        ★★★★★
+                        <span id="quickViewReviews">(0 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+
+                        <strong id="quickViewPrice">₹0</strong>
+
+                        <del id="quickViewOldPrice">₹0</del>
+
+                    </div>
+
+                    <p
+                        class="quick-view-description"
+                        id="quickViewDescription"
+                    >
+                        Discover this product from NOVAMART AI.
+                    </p>
+
+                    <button
+                        class="quick-view-add-cart"
+                        id="quickViewAddCart"
+                        type="button"
+                    >
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT: MUST BE AFTER ALL HTML ELEMENTS -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
