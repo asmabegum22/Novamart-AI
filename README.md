@@ -1,68 +1,56 @@
-# NOVAMART AI — Smart Shopping Frontend Project
+# NOVAMART AI — Full-Stack Smart Shopping Application
 
-A production-ready interactive e-commerce web application built with **React 18 + Vite**, preserving the warm editorial design system of the original NOVAMART AI landing page (`Responsive-Landing-Page/`).
+A complete, production-ready full-stack e-commerce platform built with **React 18 + Vite**, **Node.js**, and **SQLite** (`node:sqlite` — zero native compilation or external DB setup required).
 
-## Project Roadmap Completed
+## Features Complete
 
-### Task 1 — Responsive Landing Page *(Original)*
-Preserved untouched in [`Responsive-Landing-Page/`](./Responsive-Landing-Page/).
+- **Task 1 — Responsive Landing Page:** Preserved in [`Responsive-Landing-Page/`](./Responsive-Landing-Page/).
+- **Task 2 — Interactive Web Application:** Smart Search, Voice Search, Visual Product Search, Category & Budget Planner filters, dynamic AI Match Score & Tuner, AI Shopping Assistant drawer, Price Comparison modal, Quick View with gallery & customer reviews, Wishlist drawer, Shopping Cart drawer with promo codes (`NOVA10`, `SAVE20`, `FREESHIP`), multi-step Checkout & Order History.
+- **Task 3 — Backend & Live API Integration:** Full Node.js backend (`server/index.js`) with REST endpoints for products, reviews, authentication, cart sync, wishlist sync, promo validation, transactional checkout, exchange rates (auto-refreshed from Frankfurter), and role-protected admin management.
+- **Task 4 — Database & Production Setup:**
+  - Persistent **SQLite database** (`server/data/novamart.db`) with normalized tables: `users`, `products`, `reviews`, `cart_items`, `wishlist_items`, `promo_codes`, `orders`, `order_items`, and `fx_rates`.
+  - Secure authentication using `crypto.scryptSync` salted password hashes and HMAC-SHA256 signed Bearer tokens.
+  - **Admin Dashboard** (visible in Account menu when signed in as admin) to view store revenue/orders, update order status, add new products, and delete products.
+  - **Production single-server deployment:** `npm start` serves both the backend API (`/api/*`) and the built React frontend (`dist/`).
 
-### Task 2 — Interactive Web Application
-- **Smart Search Bar**: Instant matching, popular tags, `/` keyboard shortcut, **Web Speech API Voice Search**, and **Canvas-based Visual Product Search**.
-- **Catalog Filtering & Sorting**: Category pills with live counts, **Smart Budget Planner slider**, multi-mode sorting (AI Match, Rating, Discount, Price), and Load More pagination.
-- **Dynamic AI Match Score**: Real-time score on every product card with interactive **Match Weight Tuner** modal.
-- **AI Shopping Assistant Drawer**: Conversational catalog assistant that understands categories, budgets (`headphones under ₹3000`), discounts, and top-rated intents.
-- **Quick View Modal**: Image gallery thumbnails, stock status, warranty/shipping info, AI Match Score breakdown bars, quantity selector, customer reviews, and similar product recommendations.
-- **Smart Price Comparison**: Side-by-side comparison modal (up to 3 items) highlighting lowest price, highest rating, and best match.
-- **Wishlist & Shopping Cart Drawers**: Persistent `localStorage` state, free-shipping progress bar, promo codes (`NOVA10`, `SAVE20`, `FREESHIP`), and **multi-step Checkout** with Order History.
-- **Accessibility & UX**: Keyboard navigation (`Escape` closes overlays), ARIA roles/labels, reduced-motion support, and toast notifications.
-
-### Task 3 — Live API Integration
-- **Products REST API**: [DummyJSON Products API](https://dummyjson.com/products) (`src/services/productService.js`) with graceful fallback to curated catalog when offline.
-- **Live Search API**: Debounced remote search queries (`GET /products/search?q=...`).
-- **Authentication API**: [DummyJSON Auth API](https://dummyjson.com/auth/login) (`src/services/authService.js`) — demo login: `emilys` / `emilyspass`, plus local Sign Up registration persisted in `localStorage`.
-- **Live Exchange Rate API**: [Frankfurter FX API](https://api.frankfurter.dev/v1) (`src/services/currencyService.js`) with 6-hour caching and live currency switching (`INR`, `USD`, `EUR`, `GBP`).
-- **Resilience**: Live API status pill, loading skeleton cards, timeout guards (`AbortController`), and retry sync controls.
-
-### Task 4 — Production Frontend Setup
-- Modular React + Vite architecture (`src/components/`, `src/context/`, `src/services/`, `src/hooks/`, `src/styles/`).
-- Environment configuration via `.env.example` (`VITE_PRODUCTS_API_URL`, `VITE_EXCHANGE_RATE_API_URL`, etc.).
-- `ErrorBoundary` wrapping the application root.
-- Optimized Vite production bundling with vendor & icon code-splitting (`manualChunks`).
-- Ready for deployment on **Vercel**, **Netlify**, or **GitHub Pages** (`npm run build` → `dist/`).
+## Demo Accounts
+- **Shopper:** `demo@novamart.ai` / `demo1234`
+- **Admin (Store Dashboard):** `admin@novamart.ai` / `admin1234`
 
 ## Quick Start
 
 ```bash
-# Install dependencies
+# 1. Install frontend dependencies
 npm install
 
-# Run development server
-npm run dev
-
-# Build for production
+# 2. Build the React frontend for production
 npm run build
 
-# Preview production build locally
-npm run preview
+# 3. Start the full-stack server (Backend + SQLite DB + Frontend)
+npm start
+# Opens at http://localhost:5000
 ```
 
-## Project Structure
+For local development with hot reload (two terminals):
+```bash
+npm run server   # Backend + SQLite on http://localhost:5000
+npm run dev      # Vite frontend on http://localhost:5173 (proxies /api -> 5000)
+```
+
+## Database & Server Structure
 
 ```
 NOVAMART-AI PROJECT/
-├── Responsive-Landing-Page/     # Task 1 original static landing page
-├── src/
-│   ├── components/              # Navbar, Hero, Search, Grid, Drawers, Modals
-│   ├── context/StoreContext.jsx # Centralized app state & API lifecycle
-│   ├── hooks/useLocalStorage.js # Safe persisted state hook
-│   ├── services/                # REST API, FX, Auth, AI Assistant & Visual Search
-│   ├── styles/index.css         # Responsive design system
-│   ├── App.jsx
-│   └── main.jsx
+├── server/
+│   ├── auth.js              # scrypt password hashing & HMAC token auth
+│   ├── db.js                # SQLite schema, indexes & automatic seeding
+│   ├── index.js             # HTTP REST server & production SPA host
+│   ├── seedData.js          # 18 curated products, reviews & promo codes
+│   └── data/novamart.db     # Auto-created persistent SQLite database
+├── src/                     # React 18 frontend (components, context, services)
+├── Responsive-Landing-Page/ # Original Task 1 static prototype
 ├── .env.example
 ├── .gitignore
-├── index.html
 ├── package.json
 └── vite.config.js
 ```

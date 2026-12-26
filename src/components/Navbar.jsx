@@ -74,6 +74,31 @@ export function Navbar() {
             ))}
           </select>
         </div>
+
+        {!user && (
+          <div className="mobile-auth-wrap">
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setAuthModal('login');
+              }}
+            >
+              Login
+            </button>
+            <button
+              type="button"
+              className="primary-btn"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setAuthModal('signup');
+              }}
+            >
+              Sign Up
+            </button>
+          </div>
+        )}
       </nav>
 
       <div className="nav-actions">

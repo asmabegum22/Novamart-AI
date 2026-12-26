@@ -26,19 +26,28 @@ export function QuickViewModal() {
     toggleWishlist,
     compareIds,
     toggleCompare,
+    addReview,
+    user,
   } = useStore();
 
   const [qty, setQty] = useState(1);
   const [activeImg, setActiveImg] = useState('');
   const [added, setAdded] = useState(false);
+  const [revName, setRevName] = useState('');
+  const [revRating, setRevRating] = useState(5);
+  const [revComment, setRevComment] = useState('');
+  const [revSubmitting, setRevSubmitting] = useState(false);
 
   useEffect(() => {
     if (quickViewProduct) {
       setQty(1);
       setActiveImg(quickViewProduct.image);
       setAdded(false);
+      setRevName(user ? `${user.firstName} ${user.lastName}`.trim() : '');
+      setRevRating(5);
+      setRevComment('');
     }
-  }, [quickViewProduct]);
+  }, [quickViewProduct, user]);
 
   const similarProducts = useMemo(() => {
     if (!quickViewProduct) return [];
@@ -239,48 +248,96 @@ export function QuickViewModal() {
         </div>
 
         {/* Reviews & Similar Items */}
-        {(quickViewProduct.reviews?.length > 0 || similarProducts.length > 0) && (
-          <div className="qv-bottom-sections">
-            {quickViewProduct.reviews?.length > 0 && (
-              <div className="qv-reviews">
-                <h3>Customer Reviews</h3>
-                <div className="review-list">
-                  {quickViewProduct.reviews.slice(0, 3).map((rev, idx) => (
-                    <div key={idx} className="review-card">
-                      <div className="review-head">
-                        <strong>{rev.reviewerName}</strong>
-                        <span>{'★'.repeat(Math.round(rev.rating || 5))}</span>
-                      </div>
-                      <p>{rev.comment}</p>
-                    </div>
-                  ))}
+        <div className="qv-bottom-sections">
+          <div className="qv-reviews">
+            <h3>Customer Reviews ({quickViewProduct.reviewsCount})</h3>
+            <div className="review-list">
+              {(quickViewProduct.reviews || []).slice(0, 4).map((rev, idx) => (
+                <div key={rev.id || idx} className="review-card">
+                  <div className="review-head">
+                    <strong>{rev.reviewerName}</strong>
+                    <span>{'★'.repeat(Math.round(rev.rating || 5))}</span>
+                  </div>
+                  <p>{rev.comment}</p>
                 </div>
-              </div>
-            )}
+              ))}
+            </div>
 
-            {similarProducts.length > 0 && (
-              <div className="qv-similar">
-                <h3>Similar Recommendations</h3>
-                <div className="similar-grid">
-                  {similarProducts.map((sim) => (
-                    <button
-                      key={sim.id}
-                      type="button"
-                      className="similar-card"
-                      onClick={() => openQuickView(sim)}
-                    >
-                      <img src={sim.image} alt={sim.name} />
-                      <div>
-                        <strong>{sim.name}</strong>
-                        <span>{formatPrice(sim.priceInr)}</span>
-                      </div>
-                    </button>
+            <form
+              className="write-review-form"
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (!revName.trim() || !revComment.trim()) return;
+                setRevSubmitting(true);
+                try {
+                  await addReview(quickViewProduct.id, {
+                    reviewerName: revName.trim(),
+                    rating: revRating,
+                    comment: revComment.trim(),
+                  });
+                  setRevComment('');
+                  setRevRating(5);
+                } finally {
+                  setRevSubmitting(false);
+                }
+              }}
+            >
+              <h4>Write a Review</h4>
+              <div className="review-form-row">
+                <input
+                  type="text"
+                  value={revName}
+                  onChange={(e) => setRevName(e.target.value)}
+                  placeholder="Your name"
+                  required
+                />
+                <select
+                  value={revRating}
+                  onChange={(e) => setRevRating(Number(e.target.value))}
+                  aria-label="Rating"
+                >
+                  {[5, 4, 3, 2, 1].map((n) => (
+                    <option key={n} value={n}>
+                      {n} Star{n > 1 ? 's' : ''}
+                    </option>
                   ))}
-                </div>
+                </select>
               </div>
-            )}
+              <input
+                type="text"
+                value={revComment}
+                onChange={(e) => setRevComment(e.target.value)}
+                placeholder="Share your experience..."
+                required
+              />
+              <button type="submit" className="secondary-btn sm" disabled={revSubmitting}>
+                {revSubmitting ? 'Posting...' : 'Submit Review'}
+              </button>
+            </form>
           </div>
-        )}
+
+          {similarProducts.length > 0 && (
+            <div className="qv-similar">
+              <h3>Similar Recommendations</h3>
+              <div className="similar-grid">
+                {similarProducts.map((sim) => (
+                  <button
+                    key={sim.id}
+                    type="button"
+                    className="similar-card"
+                    onClick={() => openQuickView(sim)}
+                  >
+                    <img src={sim.image} alt={sim.name} />
+                    <div>
+                      <strong>{sim.name}</strong>
+                      <span>{formatPrice(sim.priceInr)}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

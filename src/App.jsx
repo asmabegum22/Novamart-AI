@@ -17,6 +17,7 @@ import { AIAssistantDrawer } from './components/AIAssistantDrawer.jsx';
 import { CheckoutModal } from './components/CheckoutModal.jsx';
 import { AuthModal } from './components/AuthModal.jsx';
 import { MatchTunerModal } from './components/MatchTunerModal.jsx';
+import { AdminDashboardModal } from './components/AdminDashboardModal.jsx';
 import { ToastContainer } from './components/ToastContainer.jsx';
 
 function AppShell() {
@@ -39,6 +40,8 @@ function AppShell() {
     setAuthModal,
     matchTunerOpen,
     setMatchTunerOpen,
+    adminOpen,
+    setAdminOpen,
   } = useStore();
 
   const anyOverlayOpen = Boolean(
@@ -50,7 +53,8 @@ function AppShell() {
       assistantOpen ||
       checkoutOpen ||
       authModal ||
-      matchTunerOpen
+      matchTunerOpen ||
+      adminOpen
   );
 
   // Lock body scroll when any modal or drawer is open
@@ -68,6 +72,7 @@ function AppShell() {
       if (quickViewProduct) closeQuickView();
       else if (checkoutOpen) setCheckoutOpen(false);
       else if (authModal) setAuthModal(null);
+      else if (adminOpen) setAdminOpen(false);
       else if (matchTunerOpen) setMatchTunerOpen(false);
       else if (compareOpen) setCompareOpen(false);
       else if (visualSearchOpen) setVisualSearchOpen(false);
@@ -86,6 +91,8 @@ function AppShell() {
     setAuthModal,
     matchTunerOpen,
     setMatchTunerOpen,
+    adminOpen,
+    setAdminOpen,
     compareOpen,
     setCompareOpen,
     visualSearchOpen,
@@ -120,6 +127,7 @@ function AppShell() {
       <CheckoutModal />
       <AuthModal />
       <MatchTunerModal />
+      <AdminDashboardModal />
       <ToastContainer />
     </>
   );

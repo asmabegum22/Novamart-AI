@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Loader2, LogOut, Package, ShieldCheck } from 'lucide-react';
+import { X, Loader2, LogOut, Package, ShieldCheck, LayoutDashboard } from 'lucide-react';
 import { useStore } from '../context/StoreContext.jsx';
 import { loginUser, signupUser } from '../services/authService.js';
 
@@ -12,6 +12,7 @@ export function AuthModal() {
     logout,
     orders,
     formatPrice,
+    setAdminOpen,
   } = useStore();
 
   const [mode, setMode] = useState('login');
@@ -53,11 +54,11 @@ export function AuthModal() {
     }
   };
 
-  const fillDemo = () => {
+  const fillDemo = (email, password) => {
     setForm((prev) => ({
       ...prev,
-      username: 'emilys',
-      password: 'emilyspass',
+      username: email,
+      password,
     }));
   };
 
@@ -120,6 +121,20 @@ export function AuthModal() {
               )}
             </div>
 
+            {user.role === 'admin' && (
+              <button
+                type="button"
+                className="primary-btn full-w"
+                style={{ marginBottom: 10 }}
+                onClick={() => {
+                  setAuthModal(null);
+                  setAdminOpen(true);
+                }}
+              >
+                <LayoutDashboard size={15} /> Open Admin Dashboard
+              </button>
+            )}
+
             <button type="button" className="secondary-btn logout-btn" onClick={logout}>
               <LogOut size={15} /> Sign Out
             </button>
@@ -134,11 +149,16 @@ export function AuthModal() {
             {currentMode === 'login' && (
               <div className="demo-creds-box">
                 <span>
-                  Demo account: <code>emilys</code> / <code>emilyspass</code>
+                  Demo: <code>demo@novamart.ai</code> / <code>demo1234</code>
                 </span>
-                <button type="button" onClick={fillDemo}>
-                  Autofill
-                </button>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  <button type="button" onClick={() => fillDemo('demo@novamart.ai', 'demo1234')}>
+                    Shopper
+                  </button>
+                  <button type="button" onClick={() => fillDemo('admin@novamart.ai', 'admin1234')}>
+                    Admin
+                  </button>
+                </div>
               </div>
             )}
 

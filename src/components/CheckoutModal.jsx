@@ -54,10 +54,14 @@ export function CheckoutModal() {
     setStep(2);
   };
 
-  const handlePlaceOrder = () => {
-    const order = placeOrder({ shippingAddress: address, paymentMethod });
-    setConfirmedOrder(order);
-    setStep(3);
+  const handlePlaceOrder = async () => {
+    try {
+      const order = await placeOrder({ shippingAddress: address, paymentMethod });
+      setConfirmedOrder(order);
+      setStep(3);
+    } catch (err) {
+      setError(err.message || 'Could not place order.');
+    }
   };
 
   return (

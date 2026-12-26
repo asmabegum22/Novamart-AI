@@ -11,6 +11,11 @@ dist-ssr/
 .env.*
 !.env.example
 
+# SQLite runtime database files
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+
 # Logs
 npm-debug.log*
 yarn-debug.log*
