@@ -31,7 +31,7 @@ export function CategoriesSection() {
               onClick={() => handleSelectCategory(cat.id)}
               aria-pressed={isActive}
             >
-              <img src={cat.image} alt={`${cat.label} collection`} loading="lazy" />
+              <img src={cat.image} alt={`${cat.label} collection`} decoding="async" />
               <div className="category-overlay">
                 <span className="category-meta">
                   {cat.index} · {categoryCounts[cat.id] || 0} ITEMS

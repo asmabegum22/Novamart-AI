@@ -38,7 +38,7 @@ export function ProductCard({ product }) {
         <img
           src={product.image}
           alt={product.name}
-          loading="lazy"
+          decoding="async"
           onClick={() => openQuickView(product)}
         />
 
