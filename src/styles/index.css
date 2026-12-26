@@ -3530,29 +3530,51 @@ select:focus-visible {
 /* Mobile Phones (e.g. 375px - 600px) */
 @media (max-width: 600px) {
   .navbar {
-    padding: 11px 14px;
+    padding: 10px 12px;
     gap: 6px;
   }
   .logo {
-    font-size: 19px;
+    font-size: 17px;
+    letter-spacing: -0.8px;
+    flex-shrink: 0;
   }
   .logo-badge {
-    font-size: 9px;
-    padding: 2px 5px;
+    font-size: 8px;
+    padding: 2px 4px;
     margin-left: 4px;
   }
   .nav-actions {
     gap: 5px;
+    min-width: 0;
+    flex-shrink: 0;
   }
   .icon-nav-btn,
   .cart-btn,
   .account-btn,
   .mobile-menu-btn {
-    height: 36px;
-    padding: 0 9px;
+    height: 34px;
+    padding: 0 8px;
+    flex-shrink: 0;
+  }
+  .account-btn {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  .account-btn span {
+    display: none;
+  }
+  .cart-btn {
+    gap: 4px;
+    padding: 0 7px;
+  }
+  #cartCount {
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
   }
   .mobile-menu-btn {
-    width: 36px;
+    width: 34px;
     padding: 0;
   }
   .btn-label-sm {
